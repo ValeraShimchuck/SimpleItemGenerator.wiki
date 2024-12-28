@@ -8,11 +8,12 @@ items:
     item:
       # default item parameters
       material: DIAMOND_CHESTPLATE
-      name: <red><bold>Super pickaxe
+      name: <red><bold>Super chestplate
       lore:
-      - <dark_gray>>> <aqua>This pickaxe is unbreakable
+      - <dark_gray>>> <aqua>This chestplate is unbreakable
       item-flags:
       - HIDE_UNBREAKABLE
+      - HIDE_ENCHANTMENTS
       enchantments:
         minecraft:luck_of_the_sea: 1
       unbreakable: true
