@@ -13,7 +13,7 @@ items:
       - <dark_gray>>> <aqua>This chestplate is unbreakable
       item-flags:
       - HIDE_UNBREAKABLE
-      - HIDE_ENCHANTMENTS
+      - HIDE_ENCHANTS
       enchantments:
         minecraft:luck_of_the_sea: 1
       unbreakable: true
