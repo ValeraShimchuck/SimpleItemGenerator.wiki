@@ -92,7 +92,7 @@ items:
   omega-item:
     item: ... # item section
     usage: # by the way, you can create multiple usages
-    - commands: '[console] tellraw %minimessage_<red>You clicked somewhere%'
+    - commands: '[console] tellraw %player% %minimessage_<red>You clicked somewhere%'
       cooldown: 5s
       on-cooldown: '[console] say %player% item is on cooldown! Wait %time_s.2f%s to use again!'
       freezetime: 100 # 100 millis
@@ -100,10 +100,10 @@ items:
       - at: air
         button: left
       - '[at] block'
-    - commands: '[console] tellraw %minimessage_<green>You clicked at an entity at %target_x% %target_y% %target_z%%'
+    - commands: '[console] tellraw %player% %minimessage_<green>You clicked at an entity at %target_x% %target_y% %target_z%%'
       predicate: '[at] entity'
       cancel: false
-    - commands: '[console] tellraw %minimessage_<green>You clicked at a player at %target_x% %target_y% %target_z% and his name %player_target%%'
+    - commands: '[console] tellraw %player% %minimessage_<green>You clicked at a player at %target_x% %target_y% %target_z% and his name %player_target%%'
       predicate: '[at] player'
     - '[console] tellraw %minimessage_<green>I am issued every time you interact with me%player%'
 ```
