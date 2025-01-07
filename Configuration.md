@@ -207,30 +207,233 @@ Defines name for attribute. If not defined then a generated attribute name will 
 ### Amount
 Value of attribute. Can be a floating point number.
 ### Attribute types
-## TODO
-Item`s appearance section is not done yet.
-<!---
+```
+1.8+
+ATTACK_DAMAGE
+MAX_HEALTH
+FOLLOW_RANGE
+KNOCKBACK_RESISTANCE
+MOVEMENT_SPEED
+JUMP_STRENGTH
+ZOMBIE_SPAWN_REINFORCEMENTS
 
+1.9+
+ATTACK_SPEED
+ARMOR
+ARMOR_TOUGHNESS
+LUCK
 
+1.12+
+FLYING_SPEED
 
+1.14+
+ATTACK_KNOCKBACK
+
+1.20.2+
+MAX_ABSORPTION
+
+1.20.5+
+SCALE
+STEP_HEIGHT
+ENTITY_INTERACTION_RANGE
+BLOCK_INTERACTION_RANGE
+GRAVITY
+SAFE_FALL_DISTANCE
+BLOCK_BREAK_SPEED
+
+1.21+
+BURNING_TIME
+EXPLOSION_KNOCKBACK_RESISTANCE
+MINING_EFFICIENCY
+MOVEMENT_EFFICIENCY
+OXYGEN_BONUS
+SNEAKING_SPEED
+SUBMERGED_MINING_SPEED
+SWEEPING_DAMAGE_RATION
+WATER_MOVEMENT_EFFICIENCY
+
+1.21.2+
+TEMPT_RANGE
+```
 
 ### Operations
+```
+ADD_VALUE
+ADD_MULTIPLIED_BASE
+ADD_MULTIPLIED_TOTAL
+```
+
 ### Slots
--->
+```
+ANY
+MAINHAND
+OFFHAND
+FEET
+LEGS
+CHEST
+HEAD
+// supported since 1.20.5
+BODY
+ARMOR
+HAND
+```
 # Usages
-To be done
-<!--- 
+Usages of item. Can be a single item or a list.
+Example of single command usage.
+```yaml
+items:
+  simple-usage-item
+    item:
+      material: IRON_INGOT
+    usage: '[console] msg %player% Hi from console!'
+```
 ## Commands format
+A command should start with sender type. There are 2 options [player] and [console]. The first one will issue the command as a player. And the second one will do the same as a console.
+### Placeholders
+Any command supports PlaceholderAPI.
+Also there are built-in placeholders:
+```
+%minimessage_(your minimessage here)% - replaces your placeholder with json chat components. Useful for commands like tellraw.
+%player% - replaces with the item's holder name.
+%player_x% - x coordinate of the player.
+%player_y% - y coordinate of the player.
+%player_z% - z coordinate of the player.
+
+// Placeholders when clicked at player, entity or a block
+%target_x% - x coordinate of clicked target.
+%target_y% - y coordinate of clicked target.
+%target_z% - z coordinate of clicked target.
+
+// Placeholder when clicked at player
+%player_target% - replaces with the target's name
+```
 ## Advanced usage format
+If you need more detailed usage, you can use advanced usage.
+Example:
+```yaml
+items:
+  adv-usage-item:
+    item:
+      material: IRON_INGOT
+    usage:
+      predicate: "[button] right"
+      commands:
+      - "[console] msg %player% you right clicked item"
+      cooldown: 5s
+      on-cooldown:
+      - "[console] msg %player% Wait %time_s.2f% seconds" # Will display seconds before usage with 2 digit after the dot in seconds.
+      freezetime: 500 # 500 ms delay for on-cooldown message
+      cancel: false # allow right click with item
+      
+```
 ### Usage cancellation
+By default all interactions with custom item are cancelled. But you can specify whether current usage should be cancelled or not.
+```yaml
+items:
+  plain-sword:
+    item:
+      material: GOLDEN_SWORD
+    usage:
+    - predicate: '[button] left'
+      cancel: false
+    - predicate: '[button] right'
+      commands: '[console] msg %player% '
+```
 ### Commands
+In the advanced format in order to execute commands you should define `commands` property.
+Example:
+```yaml
+items:
+  commands-item:
+    item:
+      material: STICK
+    usage:
+      commands:
+      - '[console] msg %player% it is a stick'
+```
 ### Cooldown
+This property add a cooldown and issues `on-cooldown` command if defined.
+Example:
+```yaml
+items:
+  cooldown-command:
+    item:
+      material: STICK
+    usage:
+      commands:
+      - '[console] msg %player% You used the stick'
+      cooldown: 1h20m30s400 # cooldown for 1 hour, 20 minutes, 30 seconds and 400 millis
+```
 ### Cooldown commands
+If `cooldown` is defined you can issue some commands when the item is on cooldown.
+Example:
+```yaml
+items:
+  cooldown-command2:
+    item:
+      material: STICK
+    usage:
+      commands:
+      - '[console] msg %player% You used the stick'
+      cooldown: 30s
+      on-cooldown:
+      - '[console] msg %player% You can't use item right now. Wait for %time_s.1f% seconds' 
+```
+Placeholders in cooldown commands:
+```
+%time_<time_unit>.(digits after the dot)f% - expression placeholder that prints amount of time before item can be used.
+Examples
+%time_s% - print only integer part of seconds.
+%time_t.1f%  - print cooldown in ticks with 1 digit after the dot precision.
+%time_h.3f% - print cooldown in hours with 3 digits after the dot precision.
+%time_m.2f% - print cooldown in minutes with 2 digits after the dot precision.
+```
 ### Freezetime
+In other words - cooldown for cooldown.
+```yaml
+items:
+  cooldown-command2:
+    item:
+      material: STICK
+    usage:
+      commands:
+      - '[console] msg %player% You used the stick'
+      cooldown: 30s
+      on-cooldown:
+      - '[console] msg %player% You can't use item right now. Wait for %time_s.1f% seconds' 
+      freezetime: 500 # can be also defined like 1h30s40m etc, but there is no point to make freezetime longer then the cooldown itself.
+```
 ### Predicates
--->
-
-
+To define when item should be used you should define `predicate` property.
+Example:
+```yaml
+items:
+  predicate-item;
+    item:
+      material: STICK
+    usage:
+    - predicate:
+      - [button] left
+      - [button] right
+      commands: '[console] msg %player% you clicked with mouse button'
+    - predicate:
+      - button: drop
+        at: entity
+      commands: '[console] msg %player% you used drop button at entity. The entity located at %target_x% %target_y% %target_z%'
+```
+Buttons:
+```
+LEFT
+RIGHT
+DROP
+```
+Ats:
+```
+AIR
+ENTITY
+BLOCK
+PLAYER
+```
 
 # Is ingredient
 By default set to false. If set to true then the custom item can be used as an ingredient in recipes.
