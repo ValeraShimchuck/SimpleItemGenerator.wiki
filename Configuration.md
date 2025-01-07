@@ -160,15 +160,60 @@ minecraft:unbreaking
 minecraft:vanishing_curse
 minecraft:wind_burst
 ```
+## Item flags
+Property to remove some information in lore, like enchantments, unbreakable, attributes, etc.
+Example:
+```yaml
+items:
+  flag-item:
+    item:
+      material: DIAMOND
+      enchantments:
+        minecraft:luck_of_the_sea: 1 # 1.13+
+      item-flags:
+      - HIDE_ENCHANTS
+```
+Possible values:
+```
+HIDE_ENCHANTS
+HIDE_ATTRIBUTES
+HIDE_UNBREAKABLE
+HIDE_DESTROYS
+HIDE_PLACED_ON
+HIDE_POTION_EFFECTS
+// Since 1.16.2
+HIDE_DYE
+// Since 1.20
+HIDE_ARMOR_TRIM
+```
 
+## Attributes
+A list of attributes.
+Example:
+```yaml
+items:
+  attribute-item:
+    item: 
+      material: BLAZE_ROD
+      attributes:
+      - attribute: MAX_HEALTH
+        operation: ADD_VALUE
+        name: 'attribute name' # optional
+        amount: 6
+        slot: MAINHAND # Optional. Available since 1.9
+```
+### Name
+Defines name for attribute. If not defined then a generated attribute name will appear.
+### Amount
+Value of attribute. Can be a floating point number.
+### Attribute types
 ## TODO
 Item`s appearance section is not done yet.
 <!---
-## Item flags
-## Attributes
-### Name
-### Amount
-### Attribute types
+
+
+
+
 ### Operations
 ### Slots
 -->
