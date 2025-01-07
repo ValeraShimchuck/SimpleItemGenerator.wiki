@@ -34,12 +34,136 @@ items:
       - "<white>Your name is <yellow>%player_name%" # to use this example, you should install Player PAPI expansion
       - "<white>Next line"
 ```
+## Custom Model Data
+Custom model data supported since 1.14. 
+```yaml
+items:
+  cmd-item:
+    item:
+      material: DIAMOND
+      cmd: 1
+```
+
+Also new 1.21.4 modern custom model data is supported. Some examples:
+```yaml
+items:
+  example-item2:
+    item:
+      material: DIAMOND
+      cmd: 5.3 # modern 1.21.4+
+  example-item3:
+    item:
+      material: DIAMOND
+      cmd: # modern 1.21.4+
+        - 5.3
+        - 5.4
+  example-item4:
+    item:
+      material: DIAMOND
+      cmd: # modern 1.21.4+
+        floats: 5.0 # optional
+        flags: true #optional
+        strings: "test" #optional
+        colors: 0x000000 #optional. Can be also an integer
+  example-item5:
+    item:
+      material: DIAMOND
+      cmd: # modern 1.21.4+
+        floats:
+          - 5.0
+          - 5.1
+        flags:
+          - true
+          - false
+        strings:
+          - "test"
+          - "test2"
+        colors:
+          - 0xff0000 # rgb color representation
+          - 0x0000ff
+```
+Can't give much information on modern one, because there is still not that much information about it right now. But if know what is that you can use it.
+
+## Unbreakable
+Simple option that set to false by default. If set to true then the item will be unbreakable.
+```yaml
+items:
+  unbreakable-item:
+    item:
+      material: GOLDEN_PICKAXE
+      unbreakable: true
+```
+
+## Enchantments
+Enchantments property is a map where key is an enchantment and value is the enchantment`s level. Level restrictions are not being applied to the item, that means you can make a sword with sharpness 50 for instance. Also there is 2 type of enchantments notation. Pre and post 1.13.
+
+1.8-1.12. Values for 1.12 can be found [here](https://jd.papermc.io/paper/1.12/org/bukkit/enchantments/Enchantment.html)
+```yaml
+items:
+  18enchanted-item:
+    item:
+      material: GOLDEN_SWORD
+      enchantments:
+        DAMAGE_ALL: 50 # it is sharpness
+```
+1.13-1.21.4 example:
+```yaml
+  1214enchanted-item:
+    item:
+      material: GOLDEN_SWORD
+      enchantments:
+        minecraft:sharpness: 50
+```
+
+### 1.21.4 enchantment values
+```
+minecraft:aqua_affinity
+minecraft:bane_of_arthropods
+minecraft:binding_curse
+minecraft:blast_protection
+minecraft:breach
+minecraft:channeling
+minecraft:density
+minecraft:depth_strider
+minecraft:efficiency
+minecraft:feather_falling
+minecraft:fire_aspect
+minecraft:fire_protection
+minecraft:flame
+minecraft:fortune
+minecraft:frost_walker
+minecraft:impaling
+minecraft:infinity
+minecraft:knockback
+minecraft:looting
+minecraft:loyalty
+minecraft:luck_of_the_sea
+minecraft:lure
+minecraft:mending
+minecraft:multishot
+minecraft:piercing
+minecraft:power
+minecraft:projectile_protection
+minecraft:protection
+minecraft:punch
+minecraft:quick_charge
+minecraft:respiration
+minecraft:riptide
+minecraft:sharpness
+minecraft:silk_touch
+minecraft:smite
+minecraft:soul_speed
+minecraft:sweeping_edge
+minecraft:swift_sneak
+minecraft:thorns
+minecraft:unbreaking
+minecraft:vanishing_curse
+minecraft:wind_burst
+```
+
 ## TODO
 Item`s appearance section is not done yet.
 <!---
-## Custom Model Data
-## Unbreakable
-## Enchantments
 ## Item flags
 ## Attributes
 ### Name
