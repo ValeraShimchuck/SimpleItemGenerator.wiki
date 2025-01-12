@@ -435,6 +435,32 @@ BLOCK
 PLAYER
 ```
 
+### Consumption
+A property called `consume` that defines consumption of the custom item on usage.
+There are 3 possible values:
+- An integer - amount of item to be consumed
+- SLOT - consumes the used item
+- ALL - consumes all items of the same type
+
+Example:
+```yaml
+items:
+  predicate-item;
+    item:
+      material: STICK
+    usage:
+    - predicate:
+      - [button] left
+      - [button] right
+      commands: '[console] msg %player% hey, there is some information for ya!'
+    - predicate: [button] left
+      commands: '[console] msg %player% You used item.  And now I will consume 100 items outta you'
+      consume: 100
+    - predicate: [button] drop
+      commands: '[console] msg %player% Super consumption activated'
+      consume: ALL
+```
+
 # Is ingredient
 By default set to false. If set to true then the custom item can be used as an ingredient in recipes.
 Example:
@@ -458,6 +484,44 @@ items:
     usage: ...
     can-be-put-in-inventory: true
 ```
+
+
+# Remove on death
+By default is set to false. If true the custom item will be not dropped on player's death.
+```yaml
+items:
+  our-item:
+    item:
+      material: IRON_INGOT
+    usage: ...
+    remove-on-death: true
+```
+
+# Plain item
+By default is set to false. If true the custom item will behave like it is a normal one. This property overwrites every property that's alters item's behavior like usage's cancel property, remove-on-death, can-be-put-in-inventory, etc.
+```yaml
+items:
+  our-item:
+    item:
+      material: IRON_INGOT
+    usage: ...
+    is-plain: true
+```
+
+# Movement in player's inventory
+`can-move` property is set to true by default. If set to false then item cannot be moved in inventory.
+```yaml
+items:
+  our-item:
+    item:
+      material: IRON_INGOT
+    usage: ...
+    can-move: false
+```
+
+
+
+
 # How to read configuration errors
 The errors format is pretty straight forward. It starts from the root property down to the problematic child.
 Example error:
@@ -477,4 +541,3 @@ items:
   error-item:
     item:
       material: GOLDEN_INGOT # << GOLDEN_INGOT is incorrect, the correct material is GOLD_INGOT
-```
