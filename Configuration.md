@@ -1,5 +1,5 @@
 # Item appearance
-To define the item`s appearance you should insert `item` property in yours item configuration like this:
+To define the item\`s appearance you should insert `item` property in yours item configuration like this:
 ```yaml
 items:
   your-custom-item:
