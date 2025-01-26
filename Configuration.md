@@ -519,8 +519,53 @@ items:
     can-move: false
 ```
 
+# Custom NBT
+Sometimes you want your custom items to hook with other plugins, and if you know how those plugins work then you can add some of those.
+```yaml
+items:
+  our-nbt-item:
+    item:
+      material: STICK
+  nbt:
+    key-name[string]: 'a string' # 'key-name' tag with a string value: 'a string' 
+    some-list[list:int]: # 'some-list' tag with list of integers assigned to it. Values are [1,2,3,4,5,6]
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    some-nested-list[list:list:string]: # Nested lists are also supported, so there is no config-bounded limitations
+    - - 1:1
+      - 1:2
+      - 1:3
+    - - 2:1
+      - 2:2
+      - 2:3
+    test-compound[compound]: # Compounds also supported
+      inner-compound[compound]: # nested compounds
+        test-float[float]: 1.0
+        test-double[double]: .5
+        test-double2[double]: 5.
+        test-int[int]: 5
+        test-byte[byte]: 1
+        test-short[short]: 7
+        test-long[long]: 9
+        test-string[string]: 'some string'
+        test-byte-array[byte_array]:
+        - 5
+        - 2
+        - 1
+        test-int-array[int_array]:
+        - 6
+        - 4
+        - 8
+        test-long-array[long_array]:
+        - 100
+        - 50
+        - 10
 
-
+```
 
 # How to read configuration errors
 The errors format is pretty straight forward. It starts from the root property down to the problematic child.
