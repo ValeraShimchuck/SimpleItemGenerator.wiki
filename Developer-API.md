@@ -14,6 +14,16 @@ You can import the plugin's api from maven central repository
 compileOnly("io.github.valerashimchuck:simpleitemgenerator-api:1.5.0")
 ```
 
+## Add dependency to your plugin.yml
+```yaml
+name: YourPlugin
+version: ...
+main: ...
+depend:
+  - SimpleItemGenerator
+  - ...
+```
+
 # Usage
 ## Check whether an item exists
 ```java
