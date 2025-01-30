@@ -6,11 +6,12 @@ You can import the plugin's api from maven central repository
     <groupId>io.github.valerashimchuck</groupId>
     <artifactId>simpleitemgenerator-api</artifactId>
     <version>1.5.0</version>
+    <scrope>compile</scope>
 </dependency>
 ```
 ## Gradle
 ```
-implementation("io.github.valerashimchuck:simpleitemgenerator-api:1.5.0")
+compileOnly("io.github.valerashimchuck:simpleitemgenerator-api:1.5.0")
 ```
 
 # Usage
