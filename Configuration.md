@@ -153,7 +153,7 @@ minecraft:sharpness
 minecraft:silk_touch
 minecraft:smite
 minecraft:soul_speed
-minecraft:sweeping_edge
+minecraft:sweeping_edge // for 1.20.4 and below it is minecraft:sweeping
 minecraft:swift_sneak
 minecraft:thorns
 minecraft:unbreaking
