@@ -277,6 +277,139 @@ BODY
 ARMOR
 HAND
 ```
+## Color
+Since `1.6.0` you can define color for potions(Since mc 1.11+) or for leather armor. 
+```yaml
+items:
+  leather1:
+    item:
+      material: LEATHER_CHESTPLATE
+      color: '[dye] LIME' # Use minecraft's dye for color
+
+  leather2:
+    item:
+      material: LEATHER_CHESTPLATE
+      color: '[hex] #ff00ff' # support for hex. Also can be 0xff00ff or just ff00ff. RGB
+  leather3:
+    item:
+      material: LEATHER_CHESTPLATE
+      color: '[decimal] 632160' # support for decimal color numbers. RGB
+  leather4:
+    item:
+      material: LEATHER_CHESTPLATE
+      color: # also you can make color straight out of color components. Every component supports values from 0 to 255
+        red: 122 
+        green: 32
+        blue: 200
+```
+### Dye colors for 1.21.4
+```
+BLACK
+BLUE
+BROWN
+CYAN
+GRAY
+GREEN
+LIGHT_BLUE
+LIGHT_GRAY
+LIME
+MAGENTA
+ORANGE
+PINK
+PURPLE
+RED
+WHITE
+YELLOW
+```
+
+## Potions
+Since `1.6.0` you can add potion effects.
+```yaml
+items:
+  your-potion:
+    item:
+      material: POTION
+      color: '[dye] RED' # more information you can find in `Colors` section
+      potion:
+      - type: SPEED
+        duration: 1m30s # 1 minute 30 seconds
+        amplifier: 1 # Strength of the potion. 1 - first level. 2 - second respectively.
+      - type: JUMP_BOOST
+        duration: 25s
+        amplifier: 2 
+```
+### Potions type for 1.21.4
+```
+ABSORPTION
+BAD_OMEN
+BLINDNESS
+CONDUIT_POWER
+DARKNESS
+DOLPHINS_GRACE
+FIRE_RESISTANCE
+GLOWING
+HASTE
+HEALTH_BOOST
+HERO_OF_THE_VILLAGE
+HUNGER
+INFESTED
+INSTANT_DAMAGE
+INSTANT_HEALTH
+INVISIBILITY
+JUMP_BOOST
+LEVITATION
+LUCK
+MINING_FATIGUE
+NAUSEA
+OOZING
+POISON
+RAID_OMEN
+REGENERATION
+RESISTANCE
+SATURATION
+SLOW_FALLING
+SLOWNESS
+SPEED
+STRENGTH
+TRIAL_OMEN
+UNLUCK
+WATER_BREATHING
+WEAKNESS
+WEAVING
+WIND_CHARGED
+WITHER
+```
+
+## Head textures
+Since `1.6.0` you can set head`s texture. HeadDatabase is supported.
+```yaml
+items:
+  headtest:
+    item:
+      material: PLAYER_HEAD
+      head-texture: '[headdb] 40476' # Using HeadDatabase. In order to work HeadDatabase must be enabled. Otherwise you'll get an error.
+
+  headtest2:
+    item:
+      material: PLAYER_HEAD
+      head-texture: '[nickname] Runichi69' # You can get player's head from theirs nickname
+
+  selfhead:
+    item:
+      material: PLAYER_HEAD
+      head-texture: '[nickname] %player%' # You can use %player% placeholder so the item's holder can see their own skin.
+
+  headtest3:
+    item:
+      material: PLAYER_HEAD
+      head-texture: '[url] https://textures.minecraft.net/texture/da91846245a7342cc5aea8f548525ae5260b028f85ed183245731e40a514e4c6' # Support for url with skins. Only works with minecraft.net domain. This limitation hardcoded in minecraft client.
+
+  headtest4:
+    item:
+      material: PLAYER_HEAD
+      head-texture: '[base64] eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDQ5MjdjZTViYTIyYWQxZTc1N2Q2YTMzM2UyNzViMzZkYTFhODQzNmZjZWYwNzczNDBhYjUzZTNmYiJ9fX0=' # base64 skin information. You can find this in developer section of a head there https://minecraft-heads.com/
+```
+
 # Usages
 Usages of item. Can be a single item or a list.
 Example of single command usage.
