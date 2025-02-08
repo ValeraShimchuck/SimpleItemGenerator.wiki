@@ -439,6 +439,13 @@ Also there are built-in placeholders:
 
 // Placeholder when clicked at player
 %player_target% - replaces with the target's name
+
+// Placeholders available since 1.6.0
+
+// Placeholders when clicked at block
+%place_x% - x coordinate for placed(or potentially placed) block
+%place_y% - y coordinate for placed(or potentially placed) block
+%place_z% - z coordinate for placed(or potentially placed) block
 ```
 ## Advanced usage format
 If you need more detailed usage, you can use advanced usage.
@@ -545,13 +552,25 @@ items:
     item:
       material: STICK
     usage:
-    - predicate:
-      - [button] left
-      - [button] right
+    - predicate: # Listed predicates work like OR statement
+      - '[button] left'
+      - '[button] right'
+      - '[permission] someplugin.commands.use, another.permission' # available since 1.6.0. Checks for player's permissions
+      - '[amount] 5' # available since 1.6.0. Checks whether the used stack has at least 5 items in it.
+      - '[total_amount] 100' # available since 1.6.0. Checks whether the user has at least 100 items of this custom_item in theirs inventory.
+      - '[state_flag] build:true' # available since 1.6.0. Queries region where the item is used. In this case if player can build then the predicate will pass.
       commands: '[console] msg %player% you clicked with mouse button'
     - predicate:
-      - button: drop
+      - button: drop # predicates within one node works like AND statement
         at: entity
+        amount: 5  # available since 1.6.0. Checks whether the used stack has at least 5 items in it.
+        total-amount: 100 # available since 1.6.0. Checks whether the user has at least 100 items of this custom_item in theirs inventory.
+        permission: # available since 1.6.0. Checks for player's permissions
+        - someplugin.commands.use
+        - another.permission
+        state-flag: 
+          build: true # available since 1.6.0. Queries region where the item is used. In this case if player can build then the predicate will pass.
+          use: true # checking for use state flag
       commands: '[console] msg %player% you used drop button at entity. The entity located at %target_x% %target_y% %target_z%'
 ```
 Buttons:
