@@ -2,7 +2,7 @@
 - [x] Implemented support in a DM fork
 - [x] PR is accepted and merged
 - [ ] Contains in official dev-builds(should be available in build 197 or above) https://ci.extendedclip.com/job/DeluxeMenus/
-- [ ] Published at spigot (should be available since DM version 1.14.1 or above) https://www.spigotmc.org/resources/deluxemenus.11734/
+- [ ] Published at spigot (should be available since DM version 1.14.1) https://www.spigotmc.org/resources/deluxemenus.11734/
 
 Right now the only way to obtain a DM jar file with a SIG support is from [here](https://discord.com/channels/1319626198053163099/1319636985475895347/1342866155869835366)
 
