@@ -10,6 +10,8 @@ To be able to see simpleitemgenerator command you should have permission `simple
 `/simpleitemgenerator set_slot <item> <slot> [player] [amount] [occupied_slot_handling]` - sets the custom item to a specific slot. Player, amount and occupied_slot_handling are optional. Possible values for occupied_slot_handling: add(if the slot is occupied then it behaves like sig give), replace (if the slot is occupied then the slot will be replaced with the item).
 Requires `simpleitemgenerator.commands.set_slot` permission
 
+`/simpleitemgenerator try_withdraw <item> <player> <amount> <command>` - tries to withdraw a certain amount of specific custom item. If not successful won't withdraw anything and won't execute the command. If successful then amount of specific custom item will be withdrawn and the command will be executed. Requires `simpleitemgenerator.commands.try_withdraw` permission.
+
 ## Examples
 There are some examples of configuring the plugin
 ### Simple Item
