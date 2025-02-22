@@ -559,6 +559,8 @@ items:
       - '[amount] 5' # available since 1.6.0. Checks whether the used stack has at least 5 items in it.
       - '[total_amount] 100' # available since 1.6.0. Checks whether the user has at least 100 items of this custom_item in theirs inventory.
       - '[state_flag] build:true' # available since 1.6.0. Queries region where the item is used. In this case if player can build then the predicate will pass.
+      - '[slot] OFF_HAND, 17, 9-12' # available since 1.7.0. Slot where the item is. All texted values: ANY, HOTBAR, HAND, OFF_HAND, ANY_HAND, ARMOR, HEAD, CHEST, LEGS, FEET. 
+      - '[time] 13t25s2m1h' # available since 1.7.0. Ticking period of the item. Useful if you want to execute command whenever player has this item periodically.
       commands: '[console] msg %player% you clicked with mouse button'
     - predicate:
       - button: drop # predicates within one node works like AND statement
@@ -571,6 +573,12 @@ items:
         state-flag: 
           build: true # available since 1.6.0. Queries region where the item is used. In this case if player can build then the predicate will pass.
           use: true # checking for use state flag
+        slot: # available since 1.7.0. Slot where the item is. All texted values: ANY, HOTBAR, HAND, OFF_HAND, ANY_HAND, ARMOR, HEAD, CHEST, LEGS, FEET. 
+        - 15
+        - 18
+        time: # available since 1.7.0. Ticking period of the item. Useful if you want to execute command whenever player has this item periodically.
+        - 5t
+        - 6t-10t
       commands: '[console] msg %player% you used drop button at entity. The entity located at %target_x% %target_y% %target_z%'
 ```
 Buttons:
@@ -585,6 +593,22 @@ AIR
 ENTITY
 BLOCK
 PLAYER
+```
+
+Slots:
+0-40 on the latest version.
+Text values:
+```
+HAND
+OFF_HAND
+ANY_HAND
+ANY
+HEAD
+CHEST
+LEGS
+FEET
+ARMOR
+HOTBAR
 ```
 
 ### Consumption
