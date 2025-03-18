@@ -615,7 +615,7 @@ HOTBAR
 A property called `consume` that defines consumption of the custom item on usage.
 There are 3 possible values:
 - An integer - amount of item to be consumed
-- SLOT - consumes the used item
+- STACK - consumes the used item
 - ALL - consumes all items of the same type
 
 Example:
