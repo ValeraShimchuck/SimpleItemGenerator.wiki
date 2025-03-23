@@ -673,6 +673,35 @@ items:
     remove-on-death: true
 ```
 
+# Common mistake when dealing with `plain-item`, `can-move`, etc
+Incorrect:
+```
+items:
+  our-item:
+    item:
+      material: IRON_INGOT
+    usage: 
+      is-plain: true
+```
+```
+items:
+  our-item:
+    item:
+      material: IRON_INGOT
+      is-plain: true
+    usage: ...
+```
+Correct:
+
+```
+items:
+  our-item:
+    item:
+      material: IRON_INGOT
+    is-plain: true
+    usage: ...
+```
+
 # Plain item
 By default is set to false. If true the custom item will behave like it is a normal one. This property overwrites every property that's alters item's behavior like usage's cancel property, remove-on-death, can-be-put-in-inventory, etc.
 ```yaml
