@@ -505,8 +505,8 @@ items:
       cooldown: 1h20m30s400 # cooldown for 1 hour, 20 minutes, 30 seconds and 400 millis
 ```
 ### Cooldown types
-There is a property `cooldown-type` that can define type of cooldown.
-- GLOBAL - cooldown applied all items of the same type(key) for everyone.
+There is a property called `cooldown-type` that can define a type of cooldown.
+- GLOBAL - cooldown applied to all items of the same type(key) for everyone.
 - PER_PLAYER - cooldown applied to all items of the same type(key) per player.
 - PER_ITEM - cooldown applied per item even if it is the same type of item. Used by default.
 
