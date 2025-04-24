@@ -504,6 +504,23 @@ items:
       - '[console] msg %player% You used the stick'
       cooldown: 1h20m30s400 # cooldown for 1 hour, 20 minutes, 30 seconds and 400 millis
 ```
+### Cooldown types
+There is a property `cooldown-type` that can define type of cooldown.
+- GLOBAL - cooldown applied all items of the same type(key) for everyone.
+- PER_PLAYER - cooldown applied to all items of the same type(key) per player.
+- PER_ITEM - cooldown applied per item even if it is the same type of item. Used by default.
+
+Example:
+```yaml
+items:
+  test-item:
+    item: ...
+    usage:
+      cooldown: 5s
+      cooldown-type: PER_PLAYER # PER_ITEM by default
+```
+
+
 ### Cooldown commands
 If `cooldown` is defined you can issue some commands when the item is on cooldown.
 Example:
