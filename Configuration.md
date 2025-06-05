@@ -582,7 +582,7 @@ To define when item should be used you should define `predicate` property.
 Example:
 ```yaml
 items:
-  predicate-item;
+  predicate-item:
     item:
       material: STICK
     usage:
