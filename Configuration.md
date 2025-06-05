@@ -655,7 +655,7 @@ There are 3 possible values:
 Example:
 ```yaml
 items:
-  predicate-item;
+  predicate-item:
     item:
       material: STICK
     usage:
