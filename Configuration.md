@@ -853,3 +853,67 @@ tick-debug: true # false by default, can be too verbose, because it getting trig
 ```
 Usually, it's being used by the developers. But if it can help you, why not?
 
+# Multifile item configuration
+Since 1.9.0 you can create many item configurations in `items` within `SimpleItemGenerator` plugin folder.
+
+The plugin's folder structure:
+```
+SimpleItemGenerator
+├── config.yml
+├── cooldowns
+│   └── cooldowns.yml
+├── items # folder where items configurations are stored
+│   └── example.yml # example configuration, you can rename or delete it
+└── lang.yml
+```
+
+the structure of every .yml file within `items` folder should be like `config.yml`'s like, but there will be only `items` root key.
+`config.yml` structure:
+```yaml
+items: ... # your items are being set here
+
+# config.yml only properties
+placeholder-update-period: 10t
+check-for-updates: true
+send-welcome-message: true
+send-invalid-item-message: true
+debug: false
+tick-debug: false
+features: {}
+```
+
+
+`items/<any-name>.yml`'s file structure:
+```yaml
+items: ... # your items here, the same as config.yml's one
+# other root properties you could find in config.yml are not available here and cannot be accessed through this config
+```
+
+how to access the items those are set in `items/<any-name>.yml`?
+With `/sig give <your-file-name>:<your-item-key>` command. The name you gave to your configuration will be used as a namespace.
+
+## Multifile config example:
+For instance we've created `items/my-cool-configuration.yml` configuration, then the folder tree would look like this:
+```
+SimpleItemGenerator
+├── config.yml
+├── cooldowns
+│   └── cooldowns.yml
+├── items
+│   └── my-cool-configuration.yml # <------------- there is the configuration
+└── lang.yml
+```
+
+lets define `items/my-cool-configuration.yml`:
+```yaml
+items:
+  my-cool-item:
+    item:
+      material: STICK
+      name: <white><bold>Yeah, I am very cool
+```
+
+Don't forget to reload our plugin so it will hook our changes: `/sig reload`.
+Then let's give ourselves the item: `/sig give my-cool-configuration:my-cool-item`.
+
+You can create as many configurations within `items` directory as you want.
