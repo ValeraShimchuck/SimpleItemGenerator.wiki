@@ -1,10 +1,10 @@
-# Support status
+# Support status(Fully Supported!)
 - [x] Implemented support in a DM fork
 - [x] PR is accepted and merged
 - [x] Contains in official dev-builds(should be available in build 197 or above) https://ci.extendedclip.com/job/DeluxeMenus/
-- [ ] Published at spigot (should be available since DM version 1.14.1) https://www.spigotmc.org/resources/deluxemenus.11734/
+- [x] Published at spigot (should be available since DM version 1.14.1) https://www.spigotmc.org/resources/deluxemenus.11734/
 
-You can obtain a build with SIG support from my discord [here](https://discord.com/channels/1319626198053163099/1319636985475895347/1342866155869835366). Or from official dev builds [here](https://ci.extendedclip.com/job/DeluxeMenus/)(since build 197).
+The SimplteItemgGenerator's hook is being supported since DM 1.14.1. You can download the latest version [here](https://www.spigotmc.org/resources/deluxemenus.11734/)
 
 # Examples
 
