@@ -917,3 +917,12 @@ Don't forget to reload our plugin so it will hook our changes: `/sig reload`.
 Then let's give ourselves the item: `/sig give my-cool-configuration:my-cool-item`.
 
 You can create as many configurations within `items` directory as you want.
+
+# Disable invalid-item message
+There are cases when you don't want the user to see the scary error about some items not being defined in your configuration files.
+
+In order to disable those messages simply set `send-invalid-item-message` to `false` in `config.yml` like:
+```yaml
+items: ... 
+send-invalid-item-message: false # true by default
+```
