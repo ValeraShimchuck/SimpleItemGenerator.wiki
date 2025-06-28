@@ -825,3 +825,31 @@ items:
   error-item:
     item:
       material: GOLDEN_INGOT # << GOLDEN_INGOT is incorrect, the correct material is GOLD_INGOT
+```
+
+# Feature tags
+Some features are still being developed, but if a feature is too complex or buggy, then it gets delayed. Those features will be eventually polished and then enabled by default.
+
+To enable or disable a feature you should change your config.yml:
+```yaml
+items: ...
+features:
+  ENHANCED_SLOT_PREDICATE: true # disabled by default
+```
+
+Available features so far:
+```
+ENHANCED_SLOT_PREDICATE # disabled by default
+```
+The actual list of feature tags can be found [here](https://github.com/ValeraShimchuck/SimpleItemGenerator/blob/master/src/main/java/ua/valeriishymchuk/simpleitemgenerator/common/version/SigFeatureTag.java).
+
+# Debug settings
+If you have an item that behaves differently, and you don't know why, then you can use debug properties to debug those items. It will give you a verbose output whenever you use or interact with an item.
+Example config.yml:
+```yaml
+items: ...
+debug: true # false by default
+tick-debug: true # false by default, can be too verbose, because it getting triggered every tick on every item
+```
+Usually, it's being used by the developers. But if it can help you, why not?
+
