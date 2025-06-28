@@ -23,6 +23,17 @@ items:
     item:
       material: BLAZE_ROD
 ```
+
+## Durability
+Optional property. Sets the item's durability to a specific number:
+```yaml
+items:
+  your-item:
+    item:
+      material: DIAMOND_SWORD
+      durability: 10 # will set the items durability to 10
+```
+
 ## Name and lore
 Supports [MiniMessage](https://docs.advntr.dev/minimessage/format.html) and PlaceholderAPI placeholders within themself.  Example usage of those properties:
 ```yaml
