@@ -25,7 +25,7 @@ items:
       - "&cTest2"
       - "&eTest3"
   'sig-item':
-    material: sig-item0 
+    material: simpleitemgenerator-item0 
     slot: 1
     lore_append_mode: BOTTOM # Appends lore to the end of original item's lore. Optional
     lore: 
