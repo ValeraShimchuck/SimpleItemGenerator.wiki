@@ -753,7 +753,7 @@ items:
     can-move: false
 ```
 
-## Auto update
+# Auto update
 In some cases you don't want your items to update theirs appearance after `/sig reload'. For that purpose there is an option that can be turned off.
 ```yaml
   item-pumpkin:
