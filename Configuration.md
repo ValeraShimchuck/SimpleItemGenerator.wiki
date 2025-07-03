@@ -46,22 +46,6 @@ items:
       - "<white>Next line"
 ```
 
-## Auto update
-In some cases you don't want your items to update theirs appearance after `/sig reload'. For that purpose there is an option that can be turned off.
-```yaml
-  item-pumpkin:
-    item:
-      material: CARVED_PUMPKIN
-      auto-update: false # now items appearance won't be update even after /sig reload. By default its true. 
-      name: <red><bold>Iono Hat
-      lore:
-      - <green>First lore
-      - <red>Second lore
-      cmd: 1
-      attributes: []
-
-```
-
 ## Custom Model Data
 Custom model data supported since 1.14. 
 ```yaml
@@ -767,6 +751,22 @@ items:
       material: IRON_INGOT
     usage: ...
     can-move: false
+```
+
+## Auto update
+In some cases you don't want your items to update theirs appearance after `/sig reload'. For that purpose there is an option that can be turned off.
+```yaml
+  item-pumpkin:
+    item:
+      material: CARVED_PUMPKIN   
+      name: <red><bold>Iono Hat
+      lore:
+      - <green>First lore
+      - <red>Second lore
+      cmd: 1
+      attributes: []
+    auto-update: false # now items appearance won't be update even after /sig reload. By default its true. 
+
 ```
 
 # Custom NBT
