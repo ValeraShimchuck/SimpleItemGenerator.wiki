@@ -770,7 +770,7 @@ In some cases you don't want your items to update theirs appearance after `/sig 
 ```
 
 # Custom NBT
-Sometimes you want your custom items to hook with other plugins, and if you know how those plugins work then you can add some of those.
+Sometimes you want your custom items to be hooked by other plugins, and if you know how those plugins work, then you can add some custom NBT properties like:
 ```yaml
 items:
   our-nbt-item:
