@@ -448,6 +448,7 @@ Also there are built-in placeholders:
 %target_x% - x coordinate of clicked target.
 %target_y% - y coordinate of clicked target.
 %target_z% - z coordinate of clicked target.
+%target_uuid% - uuid of clicked target
 
 // Placeholder when clicked at player
 %player_target% - replaces with the target's name
