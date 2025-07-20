@@ -14,6 +14,23 @@ items:
   your-custom-item-with-ia-look:
     item: '[itemsadder] examplenamespace:itemkey'
 ```
+
+## Oraxen hook
+If you have Oraxen, you can grab the appearance from it like this:
+```yaml
+items:
+  your-custom-item-with-oraxen-look:
+    item: '[oraxen] examplenamespace:itemkey'
+```
+
+## Nexo hook
+If you have Nexo, you can grab the appearance from it like this:
+```yaml
+items:
+  your-custom-item-with-nexo-look:
+    item: '[nexo] examplenamespace:itemkey'
+```
+
 ## Material
 Material of the item is only required property in `item`, possible values as for 1.21.4 can be found [here](https://jd.papermc.io/paper/1.21.4/org/bukkit/Material.html).
 Example material:
