@@ -882,6 +882,17 @@ tick-debug: true # false by default, can be too verbose, because it getting trig
 ```
 Usually, it's being used by the developers. But if it can help you, why not?
 
+# Item and Placeholder update period
+If you suspect SimpleItemGenerator of causing lags on your server, then [report the issue](https://discord.gg/ksXEuxCqdC) and try decreasing the update rate for placeholders and item tick usage. 
+
+config.yml:
+```yaml
+items:...
+placeholder-update-period: 10t # updates once per 10 ticks, can be also seconds(s), minutes(m), millis(no time indentifier) and hours(h). Default values is 10t
+item-update-period: 1t # the same time format as for placeholder-update-period. By default its set to 1. Supported since 1.10.0
+# other properties
+```
+
 # Multifile item configuration
 Since 1.9.0 you can create many item configurations in `items` within `SimpleItemGenerator` plugin folder.
 
@@ -903,6 +914,7 @@ items: ... # your items are being set here
 
 # config.yml only properties
 placeholder-update-period: 10t
+item-update-period: 1t
 check-for-updates: true
 send-welcome-message: true
 send-invalid-item-message: true
