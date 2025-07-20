@@ -684,6 +684,52 @@ items:
       consume: ALL
 ```
 # Item properties
+## Update only
+Sometimes you want to change only the item's name and lore, without touching its material, durability, enchantments, etc.
+For this purpose there is an option called `update-only`:
+```yaml
+items:
+  your-item:
+    item:
+      material: DIAMOND_SWORD
+      durability: 300
+      name: The sword11
+      lore: 
+      - Line1
+      - Line2
+      cmd: 5
+      unbreakable: false
+      enchantments:
+        minecraft:knockback: 2
+      attributes:
+        - attribute: MAX_HEALTH
+          operation: ADD_VALUE
+          name: 'max_health'
+          amount: 6
+          slot: HAND
+    is-plain: true
+    update-only:
+      - NAME
+      - LORE
+
+```
+
+`update-only` supported values:
+```
+    MATERIAL
+    NAME
+    LORE
+    CUSTOM_MODEL_DATA
+    UNBREAKABLE
+    ITEM_FLAGS
+    ENCHANTMENTS
+    ATTRIBUTES
+    COLOR
+    POTION_EFFECTS
+    DURABILITY
+    HEAD_TEXTURE
+```
+
 ## Is ingredient
 By default set to false. If set to true then the custom item can be used as an ingredient in recipes.
 Example:
