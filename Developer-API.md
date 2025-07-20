@@ -90,7 +90,7 @@ public class ExampleListener implements Listener {
     
     @EventHandler
     private void onSIGLoad(SimpleItemGeneratorLoadEvent event) {
-        
+        // your code here
     }
     
 }
@@ -103,7 +103,7 @@ public class ExampleListener implements Listener {
     
     @EventHandler
     private void onSIGReload(SimpleItemGeneratorReloadEvent event) {
-        
+        // your code here
     }
     
 }
@@ -112,7 +112,7 @@ public class ExampleListener implements Listener {
 If you need a more simple way to hook into SIG when it's fully loaded, then you can try `SimpleItemGenerator.onInit`.
 ```java
 SimpleItemGenerator.onInit(simpleItemGenerator -> {
-    boolean checkingSomething = simpleItemGenerator.hasKey("your_namespace:your_item_key");
+    // your code here
 });
 ```
 
@@ -120,7 +120,7 @@ SimpleItemGenerator.onInit(simpleItemGenerator -> {
 If you need a flexible way of hooking into SIG, then you can use `SimpleItemGenerator.loadFuture()` that will return java's CompletableFuture.
 ```java
 SimpleItemGenerator.loadFuture().thenAccept(simpleItemGenerator -> {
-    boolean checkingSomething = simpleItemGenerator.hasKey("your_namespace:your_item_key");
+    // your code here
 });
 ```
 
