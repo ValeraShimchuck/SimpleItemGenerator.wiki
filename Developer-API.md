@@ -79,7 +79,7 @@ ItemStack item = ...; // An item obtained from some packet-environment space
 boolean result = SimpleItemGenerator.get().updateItem(item, player) // if item is an SIG's custom item then the item will be update and result will be true, otherwise false
 ```
 
-## Plugin enable events and callbacks
+## Plugin on-enable events and callbacks
 Because of SimpleItemGenerator's support of HeadDatabase, it waits for HeadDatabase to load its database and then boots itself up, this happens after server is considered enabled(after `Done` message).
 So you have several options for hooking when SimpleItemGenerator is fully enabled.
 
