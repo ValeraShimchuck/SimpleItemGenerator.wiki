@@ -683,8 +683,8 @@ items:
       commands: '[console] msg %player% Super consumption activated'
       consume: ALL
 ```
-
-# Is ingredient
+# Item properties
+## Is ingredient
 By default set to false. If set to true then the custom item can be used as an ingredient in recipes.
 Example:
 ```yaml
@@ -696,7 +696,7 @@ items:
     is-ingredient: true
   
 ```
-# Can be put in inventory
+## Can be put in inventory
 By default set to false. If true the custom item can be put in inventory.
 Example:
 ```yaml
@@ -709,7 +709,7 @@ items:
 ```
 
 
-# Remove on death
+## Remove on death
 By default is set to false. If true the custom item will be not dropped on player's death.
 ```yaml
 items:
@@ -720,7 +720,7 @@ items:
     remove-on-death: true
 ```
 
-# Common mistake when dealing with `plain-item`, `can-move`, etc
+## Common mistake when dealing with `plain-item`, `can-move`, etc
 Incorrect:
 ```
 items:
@@ -749,7 +749,7 @@ items:
     usage: ...
 ```
 
-# Plain item
+## Plain item
 By default is set to false. If true the custom item will behave like it is a normal one. This property overwrites every property that's alters item's behavior like usage's cancel property, remove-on-death, can-be-put-in-inventory, etc.
 ```yaml
 items:
@@ -760,7 +760,7 @@ items:
     is-plain: true
 ```
 
-# Movement in player's inventory
+## Movement in player's inventory
 `can-move` property is set to true by default. If set to false then item cannot be moved in inventory.
 ```yaml
 items:
@@ -771,7 +771,7 @@ items:
     can-move: false
 ```
 
-# Auto update
+## Auto update
 In some cases you don't want your items to update theirs appearance after `/sig reload'. For that purpose there is an option that can be turned off.
 ```yaml
   item-pumpkin:
@@ -787,7 +787,7 @@ In some cases you don't want your items to update theirs appearance after `/sig 
 
 ```
 
-# Custom NBT
+## Custom NBT
 Sometimes you want your custom items to be hooked by other plugins, and if you know how those plugins work, then you can add some custom NBT properties like:
 ```yaml
 items:
