@@ -70,13 +70,14 @@ items:
       - '[console] tellraw %player% %minimessage_<bold><green>So you don''t have to use json%'
   item2:
     item: ... # item section
-    cooldown: 5s
-    on-cooldown: 
-    - '[console] say %player% item is on cooldown! Wait %time_s.2f%s to use again!' # you can use time placeholder to display in ever way you want
-    - '[console] tellraw %player% %minimessage_<red>Another example of the time placeholder %time_t% %time_h.5f% %time_m.3f% %'
-    freezetime: 1s # this field can keep you for a while from spamming on-cooldown commands after them being issued
-    commands: '[console] say %player% hi, you used me at block %target_x% %target_y% %target_z%!' # supports context-dependant placeholders
-    predicate: '[at] block' # only works when click at a block. Also supports air|entity|player
+    usage:
+      cooldown: 5s
+      on-cooldown: 
+      - '[console] say %player% item is on cooldown! Wait %time_s.2f%s to use again!' # you can use time placeholder to display in ever way you want
+      - '[console] tellraw %player% %minimessage_<red>Another example of the time placeholder %time_t% %time_h.5f% %time_m.3f% %'
+      freezetime: 1s # this field can keep you for a while from spamming on-cooldown commands after them being issued
+      commands: '[console] say %player% hi, you used me at block %target_x% %target_y% %target_z%!' # supports context-dependant placeholders
+      predicate: '[at] block' # only works when click at a block. Also supports air|entity|player
   item3:
     item: ... # item section
     usage:
