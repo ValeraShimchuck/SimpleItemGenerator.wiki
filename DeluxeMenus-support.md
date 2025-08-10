@@ -8,7 +8,7 @@ The SimplteItemgGenerator's hook is being supported since DM 1.14.1. You can dow
 
 # Examples
 
-## How to get SIG item rendered in a DM menu:
+## How to get SIG item rendered in a DM menu
 
 DM menu config:
 ```yaml
