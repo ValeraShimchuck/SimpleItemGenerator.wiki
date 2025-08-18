@@ -690,6 +690,10 @@ For this purpose there is an option called `update-only`:
 ```yaml
 items:
   your-item:
+    is-plain: true
+    update-only:
+      - NAME
+      - LORE
     item:
       material: DIAMOND_SWORD
       durability: 300
@@ -707,10 +711,7 @@ items:
           name: 'max_health'
           amount: 6
           slot: HAND
-    is-plain: true
-    update-only:
-      - NAME
-      - LORE
+
 
 ```
 
@@ -736,10 +737,9 @@ Example:
 ```yaml
 items:
   ingredient-item:
+    is-ingredient: true
     item: 
       material: IRON_INGOT
-    usage: ...
-    is-ingredient: true
   
 ```
 ## Can be put in inventory
@@ -748,10 +748,9 @@ Example:
 ```yaml
 items:
   storable-item:
+    can-be-put-in-inventory: true
     item:
       material: IRON_INGOT
-    usage: ...
-    can-be-put-in-inventory: true
 ```
 
 
@@ -760,10 +759,10 @@ By default is set to false. If true the custom item will be not dropped on playe
 ```yaml
 items:
   our-item:
+    remove-on-death: true
     item:
       material: IRON_INGOT
-    usage: ...
-    remove-on-death: true
+
 ```
 
 ## Common mistake when dealing with `plain-item`, `can-move`, etc
