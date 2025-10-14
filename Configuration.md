@@ -1012,3 +1012,9 @@ In order to disable those messages simply set `send-invalid-item-message` to `fa
 items: ... 
 send-invalid-item-message: false # true by default
 ```
+# How to disable command execution spam
+Execute this command
+```
+/gamerule sendcommandfeedback false
+```
+This command will stop sending messages for operators(OP), unless its a console.
