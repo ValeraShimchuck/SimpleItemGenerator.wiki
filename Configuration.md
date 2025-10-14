@@ -1012,7 +1012,7 @@ In order to disable those messages simply set `send-invalid-item-message` to `fa
 items: ... 
 send-invalid-item-message: false # true by default
 ```
-# How to disable command execution spam
+# How to disable command execution log spam
 Execute this command
 ```
 /gamerule sendcommandfeedback false
