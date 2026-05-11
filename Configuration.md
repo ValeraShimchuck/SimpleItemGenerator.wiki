@@ -7,6 +7,16 @@ items:
       ... # yours item appearance properties
 ```
 
+## Importing item from other plugins
+If you want to use existing item from lets say 'ItemsAdder' then you can use 'from' and then override any properties you want. An example:
+```yaml
+items:
+  your-custom-item-from-ia:
+  item:
+    from: '[itemsadder] examplenamespace:itemkey'
+    name: 'new name that will override itemsadder item name' # can support also nexo and oraxen
+```
+
 ## ItemsAdder hook
 If you have ItemsAdder, you can grab the appearance from it like this:
 ```yaml
